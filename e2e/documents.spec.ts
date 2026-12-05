@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, DOCUMENT_WIDGET_URL, PRIVACY_DOCUMENT_ID, TERMS_DOCUMENT_ID } from '../src/consts';
 
 const SITE_ORIGIN = 'https://yoyakuto.com';
-const CONTACT_EMAIL = 'contact@yoyakuto.com';
+const CONTACT_EMAIL = 'support@yoyakuto.com';
 const STUB_BODY_TEXT = '配信元から届いた本文';
 const CONTACT_NOTE = `本文が表示されないときは、${CONTACT_EMAIL} へご連絡いただければ、本文をメールでお送りします。`;
 const NO_OVERFLOW = 0;
