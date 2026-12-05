@@ -88,11 +88,17 @@ test.describe('プライバシーポリシー', () => {
     await expect(page.getByRole('main').getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
   });
 
-  test('住所と電話番号は載せず、特定商取引法に基づく表記へ案内する', async ({ page }) => {
+  test('住所と電話番号は載せず、問い合わせに応じて知らせることを伝える', async ({ page }) => {
     const main = page.getByRole('main');
     await expect(main).not.toContainText('〒');
     await expect(main).not.toContainText(/\d{2,4}-\d{2,4}-\d{4}/);
-    await expect(main.getByRole('link', { name: '特定商取引法に基づく表記' })).toHaveAttribute('href', `${SITE_ORIGIN}/legal`);
+    await expect(main).toContainText('メールでお問い合わせをいただければ、遅滞なくお知らせします');
+  });
+
+  test('個人情報を取り扱う外国の事業者は、国の名前を挙げて伝える', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main).toContainText('米国の事業者');
+    await expect(main).not.toContainText('をはじめとする外国');
   });
 
   test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {

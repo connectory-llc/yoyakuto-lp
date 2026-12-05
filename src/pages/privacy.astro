@@ -1,6 +1,6 @@
 ---
 import DocumentLayout from '../layouts/DocumentLayout.astro';
-import { COMPANY_NAME, CONTACT_EMAIL, DOCUMENTS_ENACTED_ON, LEGAL_URL, SITE_NAME, TERMS_PATH } from '../consts';
+import { COMPANY_NAME, CONTACT_EMAIL, DOCUMENTS_ENACTED_ON, SITE_NAME, TERMS_PATH } from '../consts';
 
 const DESCRIPTION = `${SITE_NAME} のプライバシーポリシーです。予約を受け付ける方と予約する方から取得する情報、利用目的、Google カレンダーと連携するときの情報の扱いを定めます。`;
 const GOOGLE_USER_DATA_POLICY_URL = 'https://developers.google.com/terms/api-services-user-data-policy';
@@ -115,13 +115,13 @@ const GOOGLE_ACCOUNT_PERMISSIONS_URL = 'https://myaccount.google.com/permissions
     <h2><span class="number">6</span>業務の委託と外部のサービス</h2>
     <p>当社は、本サービスの運営に必要な範囲で、次の業務を外部の事業者に委託しています。委託先は個人情報を適切に取り扱う事業者から選び、必要な監督を行います。</p>
     <ul>
-      <li>サーバーとデータベースの運用</li>
-      <li>メールの配信</li>
-      <li>画像の保存と配信</li>
-      <li>支払方法の登録</li>
+      <li>サーバーとデータベースの運用。日本国内の事業者に委託し、情報は日本国内のサーバーに保存します</li>
+      <li>メールの配信。日本国内の事業者に委託します</li>
+      <li>支払方法の登録。日本国内の決済代行会社に委託します</li>
+      <li>予約ページに載せる画像の保存と配信。米国の事業者に委託します</li>
     </ul>
-    <p>ログインと Google カレンダーとの連携では、登録ユーザーと予約者が使う Google LLC のサービスに、本サービスが接続します。</p>
-    <p>これらの事業者には、米国をはじめとする外国にある事業者が含まれます。外国にある事業者に個人情報の取扱いを委託するときは、個人情報の保護に関する法律が事業者に求める措置と同じ水準の措置を続けてとることを、契約で確かめます。本人から求めがあれば、その措置の内容をお知らせします。</p>
+    <p>ログインと Google カレンダーとの連携では、登録ユーザーと予約者が使う Google LLC のサービスに、本サービスが接続します。Google LLC は米国の事業者です。</p>
+    <p>外国にある事業者に個人情報の取扱いを委託するときは、個人情報の保護に関する法律が事業者に求める措置と同じ水準の措置を続けてとることを、契約で確かめます。本人から求めがあれば、その措置の内容をお知らせします。</p>
   </section>
 
   <section>
@@ -132,7 +132,7 @@ const GOOGLE_ACCOUNT_PERMISSIONS_URL = 'https://myaccount.google.com/permissions
       <li>予約の確定と取消しに使うリンクの秘密の値を、元に戻せない形に変換して保存する</li>
       <li>登録ユーザーが本サービスで見られる予約者の情報を、自分が作った予約ページの予約に限る</li>
       <li>個人情報を取り扱う担当者を、業務に必要な範囲に限る</li>
-      <li>外国にある事業者のサービスに個人情報を保存するときは、その国の個人情報の保護に関する制度を把握したうえで措置をとる</li>
+      <li>米国の事業者のサービスで個人情報を取り扱うにあたり、米国の個人情報の保護に関する制度を把握したうえで措置をとる</li>
     </ul>
     <p>ここに書いていない措置の内容は、問い合わせ窓口にお尋ねいただければ、遅滞なくお答えします。</p>
   </section>
@@ -181,7 +181,7 @@ const GOOGLE_ACCOUNT_PERMISSIONS_URL = 'https://myaccount.google.com/permissions
       <dt>事業者の名称</dt>
       <dd>{COMPANY_NAME}</dd>
       <dt>住所と代表者の氏名</dt>
-      <dd><a href={LEGAL_URL}>特定商取引法に基づく表記</a>に記載しています。お問い合わせをいただければ、遅滞なくお知らせします。</dd>
+      <dd>メールでお問い合わせをいただければ、遅滞なくお知らせします。</dd>
       <dt>メールアドレス</dt>
       <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
     </dl>
