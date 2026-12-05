@@ -5,8 +5,6 @@ export const SITE_DESCRIPTION =
   'Yoyakuto は、スタッフごとに予約ページを用意し、指名の予約を店でまとめて受け付けられる予約サービスです。Google カレンダーと連携し、スタッフの予定が空いている時間だけを予約枠にします。';
 export const APP_URL = 'https://yoyakuto.com';
 export const SIGNUP_URL = `${APP_URL}/login`;
-export const TERMS_URL = `${APP_URL}/terms`;
-export const PRIVACY_URL = `${APP_URL}/privacy`;
 export const TERMS_PATH = '/terms/';
 export const PRIVACY_PATH = '/privacy/';
 export const DOCUMENTS_ENACTED_ON = '2026 年 12 月 5 日';

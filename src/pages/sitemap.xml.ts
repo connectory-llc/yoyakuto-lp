@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
+import { PRIVACY_PATH, TERMS_PATH } from '../consts';
 
-const PATHS = ['/'];
+const PATHS = ['/', TERMS_PATH, PRIVACY_PATH];
 
 export function GET(context: APIContext) {
   const urls = PATHS.map((path) => `  <url><loc>${new URL(path, context.site).href}</loc></url>`).join('\n');

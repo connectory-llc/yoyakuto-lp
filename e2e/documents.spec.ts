@@ -93,3 +93,18 @@ test.describe('プライバシーポリシー', () => {
     expect(await horizontalOverflow(page)).toBe(NO_OVERFLOW);
   });
 });
+
+test.describe('規約ページへの導線', () => {
+  test('フッターの利用規約とプライバシーポリシーは LP 内のページへ遷移する', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.getByRole('link', { name: '利用規約' })).toHaveAttribute('href', '/terms/');
+    await expect(footer.getByRole('link', { name: 'プライバシーポリシー' })).toHaveAttribute('href', '/privacy/');
+  });
+
+  test('sitemap に利用規約とプライバシーポリシーの URL を載せる', async ({ request }) => {
+    const body = await (await request.get('/sitemap.xml')).text();
+    expect(body).toContain(`<loc>${SITE_ORIGIN}/terms/</loc>`);
+    expect(body).toContain(`<loc>${SITE_ORIGIN}/privacy/</loc>`);
+  });
+});
