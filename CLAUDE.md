@@ -20,6 +20,7 @@
 
 - 本文の正本は Kiyakuto に登録した規約。`src/pages/terms.astro` と `src/pages/privacy.astro` は、Kiyakuto の widget で本文を埋め込むだけで、本文を持たない。本文を直すときは Kiyakuto の Console で新しい版を公開する
   - 埋め込む先は `src/consts.ts` の `DOCUMENT_` で始まる定数と、文書ごとの ID で決まる。Kiyakuto のプロジェクトや規約を作り直したら、ここを合わせる
+  - widget は版を固定した URL から読み込み、integrity で中身を照合している。yoyakuto.com はアプリと同じオリジンなので、配信元が書き換えられても予約の入力などを読まれないようにするため。widget の版を上げるときは、`DOCUMENT_WIDGET_URL` と `DOCUMENT_WIDGET_INTEGRITY` を一緒に変える。integrity は、npm に公開された同じ版の `dist/widget.js` から計算し、配信されているものと一致することを確かめる
   - widget は、Console の許可オリジンに無いサイトからの読み込みを拒む。LP のドメインを変えたら、Console の許可オリジンも変える
   - widget は見出しを出さないので、ページの見出しは LP が出す。本文の見出しは `##` から始める
   - 本文は Markdown で書く。改行がそのまま行の折り返しになるので、1 つの段落や項目は 1 行で書く。定義リストのタグは消されるので、言葉の定義は箇条書きにする

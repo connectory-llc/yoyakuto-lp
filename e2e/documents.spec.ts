@@ -1,9 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
-import { DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, PRIVACY_DOCUMENT_ID, TERMS_DOCUMENT_ID } from '../src/consts';
+import { DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, DOCUMENT_WIDGET_URL, PRIVACY_DOCUMENT_ID, TERMS_DOCUMENT_ID } from '../src/consts';
 
 const SITE_ORIGIN = 'https://yoyakuto.com';
 const CONTACT_EMAIL = 'contact@yoyakuto.com';
-const WIDGET_URL = 'https://js.kiyakuto.com/v0/widget.js';
 const STUB_BODY_TEXT = '配信元から届いた本文';
 const CONTACT_NOTE = `本文が表示されないときは、${CONTACT_EMAIL} へご連絡いただければ、本文をメールでお送りします。`;
 const NO_OVERFLOW = 0;
@@ -26,12 +25,18 @@ const WIDGET_STUB = `
   };
 `;
 
+// 代役の widget は本物と中身が違い、integrity の照合で読み込みを拒まれるので、テストではページから integrity を外す
 async function stubWidget(page: Page) {
-  await page.route(WIDGET_URL, (route) => route.fulfill({ contentType: 'text/javascript', body: WIDGET_STUB }));
+  await page.route(/\/(terms|privacy)\/$/, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/ integrity="[^"]*"/, '');
+    await route.fulfill({ response, body });
+  });
+  await page.route(DOCUMENT_WIDGET_URL, (route) => route.fulfill({ contentType: 'text/javascript', body: WIDGET_STUB }));
 }
 
 async function blockWidget(page: Page) {
-  await page.route(WIDGET_URL, (route) => route.abort());
+  await page.route(DOCUMENT_WIDGET_URL, (route) => route.abort());
 }
 
 function embedCalls(page: Page) {
@@ -78,6 +83,15 @@ for (const { title, path, documentId } of DOCUMENTS) {
       await blockWidget(page);
       await page.goto(path);
       await expect(page.getByRole('main')).toContainText(CONTACT_NOTE);
+    });
+
+    test('widget は版を固定した URL から、改ざんを照合して読み込む', async ({ page }) => {
+      await blockWidget(page);
+      await page.goto(path);
+      const script = page.locator(`script[src="${DOCUMENT_WIDGET_URL}"]`);
+      expect(DOCUMENT_WIDGET_URL).toMatch(/\/v\d+\.\d+\.\d+\/widget\.js$/);
+      await expect(script).toHaveAttribute('integrity', /^sha384-/);
+      await expect(script).toHaveAttribute('crossorigin', 'anonymous');
     });
 
     test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {

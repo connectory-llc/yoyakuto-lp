@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { CONTACT_EMAIL, DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, DOCUMENT_WIDGET_URL } from '../consts';
+import { CONTACT_EMAIL, DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, DOCUMENT_WIDGET_INTEGRITY, DOCUMENT_WIDGET_URL } from '../consts';
 
 interface Props {
   title: string;
@@ -26,7 +26,7 @@ const { title, description, documentId } = Astro.props;
       本文が表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡いただければ、本文をメールでお送りします。
     </p>
   </main>
-  <script is:inline src={DOCUMENT_WIDGET_URL}></script>
+  <script is:inline src={DOCUMENT_WIDGET_URL} integrity={DOCUMENT_WIDGET_INTEGRITY} crossorigin="anonymous"></script>
   <script is:inline>
     (() => {
       const body = document.getElementById('document-body');
