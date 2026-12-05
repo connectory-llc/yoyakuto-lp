@@ -94,6 +94,23 @@ for (const { title, path, documentId } of DOCUMENTS) {
       await expect(script).toHaveAttribute('crossorigin', 'anonymous');
     });
 
+    test('widget の読み込みを待たずにフッターを表示し、読み込めたら本文を埋め込む', async ({ page }) => {
+      await stubWidget(page);
+      let releaseWidget = () => {};
+      const widgetReleased = new Promise<void>((resolve) => {
+        releaseWidget = resolve;
+      });
+      // 後から登録した route が先に呼ばれる。配信元が遅い状態を作るため、代役の widget を返すのを止めておく
+      await page.route(DOCUMENT_WIDGET_URL, async (route) => {
+        await widgetReleased;
+        await route.fallback();
+      });
+      await page.goto(path, { waitUntil: 'commit' });
+      await expect(page.getByRole('contentinfo')).toBeVisible();
+      releaseWidget();
+      await expect(page.getByRole('main')).toContainText(STUB_BODY_TEXT);
+    });
+
     test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {
       await stubWidget(page);
       await page.setViewportSize(NARROWEST_VIEWPORT);

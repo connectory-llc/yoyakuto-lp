@@ -25,17 +25,16 @@ const { title, description, documentId } = Astro.props;
       本文が表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡いただければ、本文をメールでお送りします。
     </p>
   </main>
-  <script is:inline src={DOCUMENT_WIDGET_URL} integrity={DOCUMENT_WIDGET_INTEGRITY} crossorigin="anonymous"></script>
-  <script is:inline>
-    (() => {
-      const body = document.getElementById('document-body');
-      window.Kiyakuto?.embed({
-        projectId: body.dataset.projectId,
-        publicKey: body.dataset.publicKey,
-        agreementId: body.dataset.documentId,
-        target: body,
-      });
-    })();
+  <script is:inline defer src={DOCUMENT_WIDGET_URL} integrity={DOCUMENT_WIDGET_INTEGRITY} crossorigin="anonymous"></script>
+  <!-- インラインの script には defer が効かない。module は defer の script と書いた順に実行されるので、widget の後に動く -->
+  <script is:inline type="module">
+    const body = document.getElementById('document-body');
+    window.Kiyakuto?.embed({
+      projectId: body.dataset.projectId,
+      publicKey: body.dataset.publicKey,
+      agreementId: body.dataset.documentId,
+      target: body,
+    });
   </script>
 </BaseLayout>
 
