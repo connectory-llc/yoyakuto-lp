@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 const SITE_ORIGIN = 'https://yoyakuto.com';
+const CONTACT_EMAIL = 'contact@yoyakuto.com';
 const FIRST_ARTICLE_NUMBER = 1;
 const NO_OVERFLOW = 0;
 const NONE = 0;
@@ -41,6 +42,50 @@ test.describe('利用規約', () => {
 
   test('個人情報の扱いはプライバシーポリシーへ案内する', async ({ page }) => {
     await expect(page.getByRole('main').getByRole('link', { name: 'プライバシーポリシー' }).first()).toHaveAttribute('href', '/privacy/');
+  });
+
+  test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {
+    await page.setViewportSize(NARROWEST_VIEWPORT);
+    expect(await horizontalOverflow(page)).toBe(NO_OVERFLOW);
+  });
+});
+
+test.describe('プライバシーポリシー', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/privacy/');
+  });
+
+  test('ページ名を含むタイトルと見出し、正規 URL を出す', async ({ page }) => {
+    await expect(page).toHaveTitle(/^プライバシーポリシー \| Yoyakuto/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('プライバシーポリシー');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE_ORIGIN}/privacy/`);
+  });
+
+  test('見出しの番号は 1 から順に、抜けも重複もなく並ぶ', async ({ page }) => {
+    const labels = await page.locator('main h2 .number').allTextContents();
+    const numbers = labels.map((label) => Number(label.trim()));
+    expect(numbers.length).toBeGreaterThan(NONE);
+    expect(numbers).toEqual(numbers.map((_, index) => index + FIRST_ARTICLE_NUMBER));
+  });
+
+  test('Google から受け取った情報の扱いが Google のポリシーに従うことを明記する', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main).toContainText('Limited Use');
+    await expect(main.getByRole('link', { name: 'Google API サービスのユーザーデータに関するポリシー' })).toHaveAttribute(
+      'href',
+      'https://developers.google.com/terms/api-services-user-data-policy',
+    );
+  });
+
+  test('問い合わせ窓口のメールアドレスを出す', async ({ page }) => {
+    await expect(page.getByRole('main').getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
+  });
+
+  test('住所と電話番号は載せず、特定商取引法に基づく表記へ案内する', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main).not.toContainText('〒');
+    await expect(main).not.toContainText(/\d{2,4}-\d{2,4}-\d{4}/);
+    await expect(main.getByRole('link', { name: '特定商取引法に基づく表記' })).toHaveAttribute('href', `${SITE_ORIGIN}/legal`);
   });
 
   test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {
