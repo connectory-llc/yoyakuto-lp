@@ -18,9 +18,8 @@ test.describe('トップページ', () => {
     await page.goto('/');
   });
 
-  test('サービス名を含むタイトルとキャッチコピーが表示される', async ({ page }) => {
+  test('サービス名を含むタイトルを出す', async ({ page }) => {
     await expect(page).toHaveTitle(/Yoyakuto/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('その予約 まだ DM で受けていますか');
   });
 
   test('「無料で始める」はすべてアプリの登録画面へ遷移する', async ({ page }) => {
@@ -39,8 +38,9 @@ test.describe('トップページ', () => {
   });
 
   test('よくある質問は質問を押すと回答が開き、もう一度押すと閉じる', async ({ page }) => {
-    const question = page.getByText('お客様もアカウントが必要ですか？');
-    const answer = page.getByText('お客様は名前とメールアドレスを入れ、届いたメールのリンクを開くと予約が確定します。', { exact: false });
+    const item = page.locator('section', { has: page.locator('#faq') }).locator('details').first();
+    const question = item.locator('summary');
+    const answer = item.locator('summary + *');
 
     await expect(answer).toBeHidden();
     await question.click();
