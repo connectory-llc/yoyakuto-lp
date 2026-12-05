@@ -1,0 +1,7 @@
+---
+import DocumentLayout from '../layouts/DocumentLayout.astro';
+import { PRIVACY_DOCUMENT_ID, SITE_NAME } from '../consts';
+
+const DESCRIPTION = `${SITE_NAME} のプライバシーポリシーです。予約を受け付ける方と予約する方から取得する情報、利用目的、Google カレンダーと連携するときの情報の扱いを定めます。`;
+---
+<DocumentLayout title="プライバシーポリシー" description={DESCRIPTION} documentId={PRIVACY_DOCUMENT_ID} />

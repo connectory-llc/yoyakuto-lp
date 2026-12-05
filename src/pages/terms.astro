@@ -1,0 +1,7 @@
+---
+import DocumentLayout from '../layouts/DocumentLayout.astro';
+import { SITE_NAME, TERMS_DOCUMENT_ID } from '../consts';
+
+const DESCRIPTION = `${SITE_NAME} の利用規約です。予約を受け付ける方と、予約ページから予約する方の両方に適用します。`;
+---
+<DocumentLayout title="利用規約" description={DESCRIPTION} documentId={TERMS_DOCUMENT_ID} />

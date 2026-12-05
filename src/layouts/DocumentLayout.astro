@@ -1,0 +1,85 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { CONTACT_EMAIL, DOCUMENT_PROJECT_ID, DOCUMENT_PUBLIC_KEY, DOCUMENT_WIDGET_INTEGRITY, DOCUMENT_WIDGET_URL } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  documentId: string;
+}
+
+const { title, description, documentId } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <main class="document">
+    <h1>{title}</h1>
+    <div
+      class="body"
+      id="document-body"
+      data-project-id={DOCUMENT_PROJECT_ID}
+      data-public-key={DOCUMENT_PUBLIC_KEY}
+      data-document-id={documentId}
+    >
+    </div>
+    <p class="contact-note">
+      本文が表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡いただければ、本文をメールでお送りします。
+    </p>
+  </main>
+  <script is:inline src={DOCUMENT_WIDGET_URL} integrity={DOCUMENT_WIDGET_INTEGRITY} crossorigin="anonymous"></script>
+  <script is:inline>
+    (() => {
+      const body = document.getElementById('document-body');
+      window.Kiyakuto?.embed({
+        projectId: body.dataset.projectId,
+        publicKey: body.dataset.publicKey,
+        agreementId: body.dataset.documentId,
+        target: body,
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .document {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 72px 32px 112px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+  .body {
+    margin-top: 40px;
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--color-surface);
+    font-size: 15px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+  .contact-note {
+    margin: 20px 0 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--color-text-sub);
+  }
+  @media (max-width: 760px) {
+    .document {
+      padding: 48px 16px 88px;
+    }
+    h1 {
+      font-size: 27px;
+    }
+    .body {
+      margin-top: 28px;
+      padding: 28px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+  }
+</style>
