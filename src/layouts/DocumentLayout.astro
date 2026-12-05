@@ -1,0 +1,130 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  enactedOn: string;
+}
+
+const { title, description, enactedOn } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <main class="document">
+    <header class="document-header">
+      <h1>{title}</h1>
+      <p class="enacted">{enactedOn} 制定</p>
+    </header>
+    <div class="body">
+      <slot />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .document {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 72px 32px 112px;
+  }
+  .document-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+  .enacted {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-sub);
+  }
+  .body {
+    margin-top: 40px;
+    padding: 48px;
+    border-radius: 28px;
+    background: var(--color-surface);
+    font-size: 15px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+  .body :global(section + section) {
+    margin-top: 44px;
+  }
+  .body :global(h2) {
+    margin: 0 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .body :global(h2 .number) {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+  }
+  .body :global(h3) {
+    margin: 22px 0 8px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .body :global(p) {
+    margin: 0;
+  }
+  .body :global(p + p),
+  .body :global(ul + p),
+  .body :global(ol + p) {
+    margin-top: 12px;
+  }
+  .body :global(ol),
+  .body :global(ul) {
+    margin: 8px 0 0;
+    padding-left: 1.6em;
+  }
+  .body :global(li + li) {
+    margin-top: 6px;
+  }
+  .body :global(li > ul),
+  .body :global(li > ol) {
+    margin-top: 6px;
+  }
+  .body :global(dl) {
+    margin: 8px 0 0;
+  }
+  .body :global(dt) {
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .body :global(dd) {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .document {
+      padding: 48px 16px 88px;
+    }
+    h1 {
+      font-size: 27px;
+    }
+    .body {
+      margin-top: 28px;
+      padding: 28px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .body :global(h2) {
+      font-size: 17px;
+    }
+  }
+</style>
