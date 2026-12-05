@@ -40,6 +40,13 @@ test.describe('利用規約', () => {
     await expect(main).not.toContainText('円');
   });
 
+  test('軽い過失のときに当社の責任をすべて免除する書き方をしない', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main).not.toContainText('重大な過失がある場合を除き');
+    await expect(main).not.toContainText('一切の責任を負いません');
+    await expect(main).toContainText('通常生じる直接の損害に限って責任を負います');
+  });
+
   test('個人情報の扱いはプライバシーポリシーへ案内する', async ({ page }) => {
     await expect(page.getByRole('main').getByRole('link', { name: 'プライバシーポリシー' }).first()).toHaveAttribute('href', '/privacy/');
   });
