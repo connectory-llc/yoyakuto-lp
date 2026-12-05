@@ -6,7 +6,7 @@ const CONTACT_EMAIL = 'support@yoyakuto.com';
 const STUB_BODY_TEXT = '配信元から届いた本文';
 const CONTACT_NOTE = `本文が表示されないときは、${CONTACT_EMAIL} へご連絡いただければ、本文をメールでお送りします。`;
 const NO_OVERFLOW = 0;
-// 対応する最小の画面幅。iPhone SE（第 1 世代）などの 320px を想定する
+// 対応する最小の画面幅。第 1 世代の iPhone SE などの 320px を想定する
 const NARROWEST_VIEWPORT = { width: 320, height: 568 };
 
 // 本物の widget は配信元の API を呼ぶ。テストを外部の稼働状況に左右させないため、呼び出しの引数を残すだけの代役に差し替える
