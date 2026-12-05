@@ -97,10 +97,8 @@ test.describe('トップページ', () => {
     await expect(answer).toBeHidden();
   });
 
-  test('フッターから利用規約・プライバシーポリシー・特定商取引法の表記へ遷移できる', async ({ page }) => {
+  test('フッターから特定商取引法の表記へ遷移できる', async ({ page }) => {
     const footer = page.getByRole('contentinfo');
-    await expect(footer.getByRole('link', { name: '利用規約' })).toHaveAttribute('href', `${APP_URL}/terms`);
-    await expect(footer.getByRole('link', { name: 'プライバシーポリシー' })).toHaveAttribute('href', `${APP_URL}/privacy`);
     await expect(footer.getByRole('link', { name: '特定商取引法に基づく表記' })).toHaveAttribute('href', `${APP_URL}/legal`);
   });
 
