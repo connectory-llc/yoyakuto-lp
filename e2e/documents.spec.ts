@@ -103,20 +103,6 @@ for (const { title, path, documentId } of DOCUMENTS) {
   });
 }
 
-test.describe('プライバシーポリシーの Google API への言及', () => {
-  test('本文を読み込めなくても、Limited Use への準拠と Google のポリシーへのリンクを日本語と英語で出す', async ({ page }) => {
-    await blockWidget(page);
-    await page.goto('/privacy/');
-    const main = page.getByRole('main');
-    await expect(main).toContainText('Limited Use の要件を含め');
-    await expect(main).toContainText('including the Limited Use requirements');
-    await expect(main.getByRole('link', { name: 'Google API サービスのユーザーデータに関するポリシー' })).toHaveAttribute(
-      'href',
-      'https://developers.google.com/terms/api-services-user-data-policy',
-    );
-  });
-});
-
 test.describe('規約ページへの導線', () => {
   test('フッターの利用規約とプライバシーポリシーは LP 内のページへ遷移する', async ({ page }) => {
     await page.goto('/');

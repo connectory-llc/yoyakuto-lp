@@ -3,33 +3,5 @@ import DocumentLayout from '../layouts/DocumentLayout.astro';
 import { PRIVACY_DOCUMENT_ID, SITE_NAME } from '../consts';
 
 const DESCRIPTION = `${SITE_NAME} のプライバシーポリシーです。予約を受け付ける方と予約する方から取得する情報、利用目的、Google カレンダーと連携するときの情報の扱いを定めます。`;
-const GOOGLE_USER_DATA_POLICY_URL = 'https://developers.google.com/terms/api-services-user-data-policy';
 ---
-<DocumentLayout title="プライバシーポリシー" description={DESCRIPTION} documentId={PRIVACY_DOCUMENT_ID}>
-  {/* 本文は JavaScript で描くので、JavaScript を実行しない審査や翻訳でも読めるよう、Google が求める一文だけは静的に置く */}
-  <section class="google-data">
-    <p>
-      {SITE_NAME} が Google API から受け取った情報の使用と、ほかのアプリへの転送は、Limited Use の要件を含め、<a href={GOOGLE_USER_DATA_POLICY_URL} target="_blank" rel="noopener noreferrer">Google API サービスのユーザーデータに関するポリシー</a>に従います。
-    </p>
-    <p lang="en">
-      {SITE_NAME}'s use and transfer to any other app of information received from Google APIs will adhere to the <a href={GOOGLE_USER_DATA_POLICY_URL} target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
-    </p>
-  </section>
-</DocumentLayout>
-
-<style>
-  .google-data {
-    margin-top: 20px;
-    padding: 20px 24px;
-    border-radius: 20px;
-    background: var(--color-surface);
-    font-size: 13px;
-    line-height: 1.9;
-  }
-  .google-data p {
-    margin: 0;
-  }
-  .google-data p + p {
-    margin-top: 8px;
-  }
-</style>
+<DocumentLayout title="プライバシーポリシー" description={DESCRIPTION} documentId={PRIVACY_DOCUMENT_ID} />
