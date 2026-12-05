@@ -21,7 +21,6 @@ const { title, description, documentId } = Astro.props;
       data-document-id={documentId}
     >
     </div>
-    <slot />
     <p class="contact-note">
       本文が表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡いただければ、本文をメールでお送りします。
     </p>
