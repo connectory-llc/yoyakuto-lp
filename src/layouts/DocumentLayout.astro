@@ -20,30 +20,22 @@ const { title, description, documentId } = Astro.props;
       data-public-key={DOCUMENT_PUBLIC_KEY}
       data-document-id={documentId}
     >
-      <p class="unavailable" hidden>
-        本文を表示できませんでした。時間をおいて開き直しても表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡ください。
-      </p>
-      <noscript>
-        <p>
-          本文の表示には JavaScript が必要です。有効にできないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡ください。
-        </p>
-      </noscript>
     </div>
+    <slot />
+    <p class="contact-note">
+      本文が表示されないときは、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> へご連絡いただければ、本文をメールでお送りします。
+    </p>
   </main>
   <script is:inline src={DOCUMENT_WIDGET_URL}></script>
   <script is:inline>
     (() => {
       const body = document.getElementById('document-body');
-      try {
-        window.Kiyakuto.embed({
-          projectId: body.dataset.projectId,
-          publicKey: body.dataset.publicKey,
-          agreementId: body.dataset.documentId,
-          target: body,
-        });
-      } catch {
-        body.querySelector('.unavailable').hidden = false;
-      }
+      window.Kiyakuto?.embed({
+        projectId: body.dataset.projectId,
+        publicKey: body.dataset.publicKey,
+        agreementId: body.dataset.documentId,
+        target: body,
+      });
     })();
   </script>
 </BaseLayout>
@@ -71,8 +63,11 @@ const { title, description, documentId } = Astro.props;
     line-height: 2;
     overflow-wrap: anywhere;
   }
-  .body p {
-    margin: 0;
+  .contact-note {
+    margin: 20px 0 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--color-text-sub);
   }
   @media (max-width: 760px) {
     .document {

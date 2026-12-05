@@ -5,6 +5,7 @@ const SITE_ORIGIN = 'https://yoyakuto.com';
 const CONTACT_EMAIL = 'contact@yoyakuto.com';
 const WIDGET_URL = 'https://js.kiyakuto.com/v0/widget.js';
 const STUB_BODY_TEXT = '配信元から届いた本文';
+const CONTACT_NOTE = `本文が表示されないときは、${CONTACT_EMAIL} へご連絡いただければ、本文をメールでお送りします。`;
 const NO_OVERFLOW = 0;
 // 対応する最小の画面幅。iPhone SE（第 1 世代）などの 320px を想定する
 const NARROWEST_VIEWPORT = { width: 320, height: 568 };
@@ -31,11 +32,6 @@ async function stubWidget(page: Page) {
 
 async function blockWidget(page: Page) {
   await page.route(WIDGET_URL, (route) => route.abort());
-}
-
-async function stubRejectingWidget(page: Page) {
-  const body = "window.Kiyakuto = { embed() { throw new Error('rejected'); } };";
-  await page.route(WIDGET_URL, (route) => route.fulfill({ contentType: 'text/javascript', body }));
 }
 
 function embedCalls(page: Page) {
@@ -68,21 +64,20 @@ for (const { title, path, documentId } of DOCUMENTS) {
         { projectId: DOCUMENT_PROJECT_ID, publicKey: DOCUMENT_PUBLIC_KEY, agreementId: documentId, targetId: 'document-body' },
       ]);
       await expect(page.getByRole('main')).toContainText(STUB_BODY_TEXT);
-      await expect(page.getByText('本文を表示できませんでした')).toBeHidden();
     });
 
-    test('widget を読み込めないときは、問い合わせ窓口を案内する', async ({ page }) => {
-      await blockWidget(page);
+    test('本文を読み込めたときも、表示されないときにメールで受け取れることを案内する', async ({ page }) => {
+      await stubWidget(page);
       await page.goto(path);
       const main = page.getByRole('main');
-      await expect(main).toContainText('本文を表示できませんでした');
+      await expect(main).toContainText(CONTACT_NOTE);
       await expect(main.getByRole('link', { name: CONTACT_EMAIL })).toHaveAttribute('href', `mailto:${CONTACT_EMAIL}`);
     });
 
-    test('widget が設定を受け付けないときも、問い合わせ窓口を案内する', async ({ page }) => {
-      await stubRejectingWidget(page);
+    test('widget を読み込めないときも、メールで受け取れることを案内する', async ({ page }) => {
+      await blockWidget(page);
       await page.goto(path);
-      await expect(page.getByRole('main')).toContainText('本文を表示できませんでした');
+      await expect(page.getByRole('main')).toContainText(CONTACT_NOTE);
     });
 
     test('最小の画面幅でもページが横にはみ出さない', async ({ page }) => {
@@ -93,6 +88,20 @@ for (const { title, path, documentId } of DOCUMENTS) {
     });
   });
 }
+
+test.describe('プライバシーポリシーの Google API への言及', () => {
+  test('本文を読み込めなくても、Limited Use への準拠と Google のポリシーへのリンクを日本語と英語で出す', async ({ page }) => {
+    await blockWidget(page);
+    await page.goto('/privacy/');
+    const main = page.getByRole('main');
+    await expect(main).toContainText('Limited Use の要件を含め');
+    await expect(main).toContainText('including the Limited Use requirements');
+    await expect(main.getByRole('link', { name: 'Google API サービスのユーザーデータに関するポリシー' })).toHaveAttribute(
+      'href',
+      'https://developers.google.com/terms/api-services-user-data-policy',
+    );
+  });
+});
 
 test.describe('規約ページへの導線', () => {
   test('フッターの利用規約とプライバシーポリシーは LP 内のページへ遷移する', async ({ page }) => {
